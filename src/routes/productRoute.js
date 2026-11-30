@@ -6,6 +6,7 @@ const productRouter = Router()
 productRouter.post("/addproduct" , ProductController.CreateProduct)
 productRouter.get("/getproducts" , ProductController.GetProducts)
 productRouter.get("/getproduct/:id" , ProductController.GetProduct)
-productRouter.get("/deleteproduct/:id" , ProductController.DeleteProduct)
+productRouter.delete("/deleteproduct/:id" , ProductController.DeleteProduct)
+productRouter.patch("/updateproduct/:id" , ProductController.UpdateProduct)
 
 export default productRouter
