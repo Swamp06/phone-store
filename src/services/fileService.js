@@ -3,7 +3,6 @@ import { v4 as uuidv4 } from "uuid";
 class FileService {
   async saveFile(file) {
     try {
-      // проверяем поступил ли файл сюда
       if (!file) {
         throw new Error("Файл не передан");
       }
