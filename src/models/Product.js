@@ -62,6 +62,9 @@ const productSchema = new mongoose.Schema({
         }
 
 
+    },
+    images:{
+        type: Array
     }
 })
 

@@ -1,23 +1,61 @@
 import Product from "../models/Product.js";
+import fileService from "../services/fileService.js";
 
 export default new class ProductController{
-    async CreateProduct(req , res){
-        try {
-            const{brand , model , title , 
-                description , price , quantity , 
-                storage , color , screen , 
-                camera , battery , os , cpu , ram} = req.body
+    async CreateProduct(req, res) {
+    try {
+        // 1. Деструктуризация: извлекаем данные из тела запроса (req.body)
+        const {
+            brand, model, title,
+            description, price, quantity,
+            storage, color, screen,
+            camera, battery, os, cpu, ram
+        } = req.body;
 
-            const newProduct = await Product.create({brand , model , title , 
-                                                    description , price , quantity , 
-                                                    storage , color , specs: {screen , 
-                                                    camera , battery , os , cpu , ram}})
-            res.status(200).json(newProduct)                                       
-    }catch(err){
+        // 2. Инициализируем пустой массив для путей к картинкам
+        const imagesPath = [];
+
+        // 3. Проверка наличия файлов в запросе
+        // req.files обычно добавляется промежуточным ПО (middleware), например, multer или express-fileupload
+        if (req.files && req.files.images) {
+            
+            // 4. Нормализация данных: 
+            // Если загружен один файл, он может быть объектом, если несколько — массивом.
+            // Приводим всё к виду массива, чтобы удобно перебирать.
+            const files = Array.isArray(req.files.images) ? req.files.images : [req.files.images];
+
+            // 5. Цикл по каждому файлу
+            for (const file of files) {
+                // 6. Сохранение файла через сервис
+                // fileService.saveFile(file) — это твоя кастомная логика сохранения (на диск или в облако)
+                let checkFile = await fileService.saveFile(file);
+                
+                // 7. Добавляем полученный путь/ссылку в массив
+                imagesPath.push(checkFile);
+            }
+        }
+
+        // 8. Создание записи в базе данных
+        const newProduct = await Product.create({
+            brand, model, title,
+            description, price, quantity,
+            storage, color,
+            // Характеристики собираем в отдельный объект specs
+            specs: { screen, camera, battery, os, cpu, ram },
+            // Сохраняем массив путей к картинкам
+            images: imagesPath
+        });
+
+        // 9. Отправляем успешный ответ с созданным товаром
+        res.status(200).json(newProduct);
+
+    } catch (err) {
+        // 10. Обработка ошибок
         console.log("Ошибка при добавлении товара: " + err);
-        
+        // ВАЖНО: Здесь не хватает отправки ответа клиенту (res.status...), 
+        // иначе фронтенд будет "висеть" в ожидании ответа при ошибке.
     }
-    }
+}
 
     async GetProducts(req , res){
         try {
@@ -57,6 +95,7 @@ export default new class ProductController{
                 description , price , quantity , 
                 storage , color , screen , 
                 camera , battery , os , cpu , ram} = req.body
+            
             
             const product = await Product.findByIdAndUpdate(id , {brand , model , title , 
                 description , price , quantity , 
