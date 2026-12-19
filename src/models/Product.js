@@ -65,12 +65,8 @@ const productSchema = new mongoose.Schema({
     },
     images:{
         type: Array
-    },
-    category:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref:"Category",
-        required: true
     }
+    
 }, {timestamps: true})
 
 export default mongoose.model("Product" , productSchema)

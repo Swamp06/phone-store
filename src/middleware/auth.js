@@ -11,7 +11,7 @@ class Auth{
 
             const payload = tokenService.verifyToken(token)
 
-            const user = await User.findById(payload.id)
+            const user = await User.findById(payload._id)
             if (!user) {
                 return res.status(401).json({message: "Пользователь не найден"})
                 

@@ -9,13 +9,11 @@ export default new class ProductController{
             brand, model, title,
             description, price, quantity,
             storage, color, screen,
-            camera, battery, os, cpu, ram , category
+            camera, battery, os, cpu, ram
         } = req.body;
 
 
-        if (!category) {
-            return res.status(400).json({message: "Укажите айди категории"})
-        }
+        
 
 
         // 2. Инициализируем пустой массив для путей к картинкам
@@ -49,8 +47,7 @@ export default new class ProductController{
             // Характеристики собираем в отдельный объект specs
             specs: { screen, camera, battery, os, cpu, ram },
             // Сохраняем массив путей к картинкам
-            images: imagesPath,
-            category
+            images: imagesPath
         });
 
         // 9. Отправляем успешный ответ с созданным товаром
