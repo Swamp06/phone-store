@@ -1,4 +1,4 @@
-import mongoose, { Mongoose } from "mongoose";
+import mongoose, { mongo } from "mongoose";
 
 
 const productSchema = new mongoose.Schema({
@@ -65,7 +65,12 @@ const productSchema = new mongoose.Schema({
     },
     images:{
         type: Array
+    },
+    category:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref:"Category",
+        required: true
     }
-})
+}, {timestamps: true})
 
 export default mongoose.model("Product" , productSchema)

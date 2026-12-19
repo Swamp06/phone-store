@@ -5,7 +5,7 @@ const EXPIRES_IN = "3d"
 
 class TokenService{
     generateToken(userId){
-        return jwt.sign({id: userId}, JWT_SECRET , {expiresIn: EXPIRES_IN})
+        return jwt.sign({_id: userId}, JWT_SECRET , {expiresIn: EXPIRES_IN})
     }
 
     verifyToken(token){

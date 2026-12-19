@@ -6,20 +6,20 @@ class Auth{
         try {
             const token = tokenService.extractToken(req)
             if(!token){
-                res.status(401).json({message: "Нет токена"})
+                return res.status(401).json({message: "Нет токена"})
             }
 
             const payload = tokenService.verifyToken(token)
 
             const user = await User.findById(payload.id)
             if (!user) {
-                res.status(401).json({message: "Пользователь не найден"})
+                return res.status(401).json({message: "Пользователь не найден"})
                 
             }
             req.user = user
             next()
         } catch (err) {
-            res.status(401).json({message: "Невалидный токен: "  + err})
+            return res.status(401).json({message: "Невалидный токен: "  + err})
         }
     }
 }

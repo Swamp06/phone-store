@@ -80,9 +80,19 @@ export default new class UserController{
         }
     }
 
-    async getMe(req , res){
-        const {_id , firstname , lastname , email , avatar , role} = req.user.authorization
-
+    async getMe(req , res){       
+        const {_id , firstname , lastname , email , avatar , role} = req.user        
         res.json({id:_id , firstname , lastname , email , avatar , role})
+    }
+
+    async updateUser(req,res){
+        try {
+            const {firstname , lastname , email , password , avatar , role} = req.body
+            const { id } = req.params
+            const user = await User.findByIdAndUpdate(id , {firstname , lastname , email , password , avatar , role})
+            res.json(user)
+        } catch (error) {
+            res.send("werrferwf")
+        }
     }
 }

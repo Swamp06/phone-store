@@ -6,6 +6,7 @@ import connect from "./src/config/db.js"
 import cors from "cors"
 import { fileURLToPath } from "url"
 import fileUpload from "express-fileupload"
+import categoryRouter from "./src/routes/CategoryRoute.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -18,10 +19,10 @@ app.use(cors())
 connect()
 app.use("/api/product" , productRouter)
 app.use("/api/user" , userRouter)
-
-const PORT = 5000
+app.use("/api/category" , categoryRouter)
+const PORT = 8000
 
 app.listen(PORT , ()=>{
-    console.log("Сервер успешно запущен:" , "http://localhost:5000");
+    console.log("Сервер успешно запущен:" , "http://localhost:8000");
     
 })
