@@ -7,6 +7,7 @@ import cors from "cors"
 import { fileURLToPath } from "url"
 import fileUpload from "express-fileupload"
 import categoryRouter from "./src/routes/CategoryRoute.js"
+import 'dotenv/config'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -20,9 +21,10 @@ connect()
 app.use("/api/product" , productRouter)
 app.use("/api/user" , userRouter)
 app.use("/api/category" , categoryRouter)
-const PORT = 8000
+
+const PORT = process.env.PORT || 4000
 
 app.listen(PORT , ()=>{
-    console.log("Сервер успешно запущен:" , "http://localhost:8000");
+    console.log("Сервер успешно запущен:" , `http://localhost:${PORT}`);
     
 })

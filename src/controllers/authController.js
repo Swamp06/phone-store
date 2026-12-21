@@ -1,4 +1,3 @@
-
 import User from "../models/User.js";
 import passwordService from "../services/passwordService.js";
 import tokenService from "../services/tokenService.js";
@@ -17,14 +16,14 @@ export default new class UserController{
             }
             
             const hashPassword = await passwordService.hashPassword(password)
-
+            const roleUser = email === process.env.ADMIN_USER ? "admin" : "user"
             const user = await User.create({
                 firstname,
                 lastname,
                 email,
                 password: hashPassword,
                 avatar,
-                role: "user"
+                role: roleUser
             })
             const token = tokenService.generateToken(user._id)
             res.status(200).json({
@@ -90,6 +89,20 @@ export default new class UserController{
             const {firstname , lastname , email , password , avatar , role} = req.body
             const { id } = req.params
             const user = await User.findByIdAndUpdate(id , {firstname , lastname , email , password , avatar , role})
+            res.json(user)
+        } catch (error) {
+            res.send("werrferwf")
+        }
+    }
+
+    async deleteUser(req,res){
+        try {
+            const { id } = req.params
+            const admin = await User.findById(id)
+            if (admin.role == "admin") {
+                return res.json("Невозможно удалить админа")
+            }
+            const user = await User.findByIdAndDelete(id)
             res.json(user)
         } catch (error) {
             res.send("werrferwf")
